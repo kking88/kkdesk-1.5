@@ -56,6 +56,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   final GlobalKey _childKey = GlobalKey();
 
+  bool get _isMiniHostIdPasswordUi =>
+      bind.mainGetBuildinOption(key: "custom-ui-mode") == "mini-host-id-password";
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -79,41 +82,46 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   Widget buildLeftPane(BuildContext context) {
     final isIncomingOnly = bind.isIncomingOnly();
     final isOutgoingOnly = bind.isOutgoingOnly();
-    final children = <Widget>[
-      if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      if (bind.isCustomClient())
-        Align(
-          alignment: Alignment.center,
-          child: loadPowered(context),
-        ),
-      Align(
-        alignment: Alignment.center,
-        child: loadLogo(),
-      ),
-      buildTip(context),
-      if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
-      FutureBuilder<Widget>(
-        future: Future.value(
-            Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
-        builder: (_, data) {
-          if (data.hasData) {
-            if (isIncomingOnly) {
-              if (isInHomePage()) {
-                Future.delayed(Duration(milliseconds: 300), () {
-                  _updateWindowSize();
-                });
-              }
-            }
-            return data.data!;
-          } else {
-            return const Offstage();
-          }
-        },
-      ),
-      buildPluginEntry(),
-    ];
-    if (isIncomingOnly) {
+    final children = _isMiniHostIdPasswordUi
+        ? <Widget>[
+            if (!isOutgoingOnly) buildIDBoard(context),
+            if (!isOutgoingOnly) buildPasswordBoard(context),
+          ]
+        : <Widget>[
+            if (!isOutgoingOnly) buildPresetPasswordWarning(),
+            if (bind.isCustomClient())
+              Align(
+                alignment: Alignment.center,
+                child: loadPowered(context),
+              ),
+            Align(
+              alignment: Alignment.center,
+              child: loadLogo(),
+            ),
+            buildTip(context),
+            if (!isOutgoingOnly) buildIDBoard(context),
+            if (!isOutgoingOnly) buildPasswordBoard(context),
+            FutureBuilder<Widget>(
+              future: Future.value(
+                  Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
+              builder: (_, data) {
+                if (data.hasData) {
+                  if (isIncomingOnly) {
+                    if (isInHomePage()) {
+                      Future.delayed(Duration(milliseconds: 300), () {
+                        _updateWindowSize();
+                      });
+                    }
+                  }
+                  return data.data!;
+                } else {
+                  return const Offstage();
+                }
+              },
+            ),
+            buildPluginEntry(),
+          ];
+    if (isIncomingOnly && !_isMiniHostIdPasswordUi) {
       children.addAll([
         Divider(),
         OnlineStatusWidget(
@@ -222,7 +230,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   ?.color
                                   ?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
-                        buildPopupMenu(context)
+                        if (!_isMiniHostIdPasswordUi && !bind.isDisableSettings())
+                          buildPopupMenu(context)
                       ],
                     ),
                   ),
@@ -437,7 +446,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       final isToUpdate = (isWindows || isMacOS) && bind.mainIsInstalled();
       String btnText = isToUpdate ? 'Update' : 'Download';
       GestureTapCallback onPressed = () async {
-        final Uri url = Uri.parse('https://rustdesk.com/download');
+        final Uri url = Uri.parse('https://kk.lzfw.tk/download');
         await launchUrl(url);
       };
       if (isToUpdate) {
@@ -541,13 +550,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             "Warning", "wayland_experiment_tip", "", () async {},
             marginTop: LinuxCards.isEmpty ? 20.0 : 5.0,
             help: 'Help',
-            link: 'https://rustdesk.com/docs/en/client/linux/#x11-required'));
+            link: 'https://rustdesk.com/docs/en/manual/linux/#x11-required'));
       } else if (bind.mainIsLoginWayland()) {
         LinuxCards.add(buildInstallCard("Warning",
             "Login screen using Wayland is not supported", "", () async {},
             marginTop: LinuxCards.isEmpty ? 20.0 : 5.0,
             help: 'Help',
-            link: 'https://rustdesk.com/docs/en/client/linux/#login-screen'));
+            link: 'https://rustdesk.com/docs/en/manual/linux/#login-screen'));
       }
       if (LinuxCards.isNotEmpty) {
         return Column(

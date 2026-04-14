@@ -149,7 +149,7 @@ fn create_http_client_with_url_(
     if is_tls_type_cached && original_danger_accept_invalid_cert.is_some() {
         return client;
     }
-    if let Err(e) = client.head(url).send() {
+    if let Err(e) = client.head(url).timeout(std::time::Duration::from_secs(4)).send() {
         if e.is_request() {
             match (tls_type, is_tls_type_cached, danger_accept_invalid_cert) {
                 (TlsType::Rustls, _, None) => {
@@ -261,7 +261,7 @@ async fn create_http_client_async_with_url_(
     if is_tls_type_cached && original_danger_accept_invalid_cert.is_some() {
         return client;
     }
-    if let Err(e) = client.head(url).send().await {
+    if let Err(e) = client.head(url).timeout(std::time::Duration::from_secs(4)).send().await {
         match (tls_type, is_tls_type_cached, danger_accept_invalid_cert) {
             (TlsType::Rustls, _, None) => {
                 log::warn!(

@@ -1081,7 +1081,7 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    "http://kk.lzfw.tk:21114".to_owned()
 }
 
 #[inline]
@@ -1163,7 +1163,7 @@ async fn post_request_(
         }
     }
     req = req.header("Content-Type", "application/json");
-    let to = std::time::Duration::from_secs(12);
+    let to = std::time::Duration::from_secs(6);
     if tls_type.is_some() && danger_accept_invalid_cert.is_some() {
         // This branch is used to reduce a `clone()` when both `tls_type` and
         // `danger_accept_invalid_cert` are cached.
@@ -1268,7 +1268,7 @@ async fn get_http_response_async(
             http_client = http_client.body(b);
         }
         match http_client
-            .timeout(std::time::Duration::from_secs(12))
+            .timeout(std::time::Duration::from_secs(6))
             .send()
             .await
         {
@@ -1288,7 +1288,7 @@ async fn get_http_response_async(
         }
 
         match http_client
-            .timeout(std::time::Duration::from_secs(12))
+            .timeout(std::time::Duration::from_secs(6))
             .send()
             .await
         {
@@ -1782,7 +1782,13 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+const FACTORY_CUSTOM_CLIENT_B64: &str = "eyJhcHAtbmFtZSI6Inl0ZnktZGVzayIsImRpc2FibGUtaW5zdGFsbGF0aW9uIjoiWSIsImRpc2FibGUtc2V0dGluZ3MiOiJOIiwicGFzc3dvcmQiOiJsZnkxMjM5ODciLCJvdmVycmlkZS1zZXR0aW5ncyI6eyJhY2Nlc3MtbW9kZSI6ImZ1bGwiLCJhcHByb3ZlLW1vZGUiOiJwYXNzd29yZCIsInZlcmlmaWNhdGlvbi1tZXRob2QiOiJ1c2UtcGVybWFuZW50LXBhc3N3b3JkIiwiYWxsb3ctbnVtZXJpYy1vbmUtdGltZS1wYXNzd29yZCI6IlkiLCJ0ZW1wb3JhcnktcGFzc3dvcmQtbGVuZ3RoIjoiNiIsImVuYWJsZS1rZXlib2FyZCI6IlkiLCJlbmFibGUtY2xpcGJvYXJkIjoiWSIsImVuYWJsZS1maWxlLXRyYW5zZmVyIjoiWSIsImVuYWJsZS1hdWRpbyI6IlkiLCJlbmFibGUtdHVubmVsIjoiWSIsImVuYWJsZS1yZW1vdGUtcmVzdGFydCI6IlkiLCJlbmFibGUtcmVjb3JkLXNlc3Npb24iOiJZIiwiZW5hYmxlLWJsb2NrLWlucHV0IjoiWSIsImFsbG93LXJlbW90ZS1jb25maWctbW9kaWZpY2F0aW9uIjoiWSIsImVuYWJsZS1yZW1vdGUtcHJpbnRlciI6IlkiLCJlbmFibGUtY2FtZXJhIjoiWSIsImVuYWJsZS10ZXJtaW5hbCI6IlkiLCJlbmFibGUtbGFuLWRpc2NvdmVyeSI6IlkiLCJkaXJlY3Qtc2VydmVyIjoiWSIsImFsbG93LW9ubHktY29ubi13aW5kb3ctb3BlbiI6Ik4iLCJhbGxvdy1oaWRlLWNtIjoiWSIsImFsbG93LWF1dG8tZGlzY29ubmVjdCI6IlkiLCJhbGxvdy1hdXRvLXJlY29yZC1pbmNvbWluZyI6Ik4iLCJhbGxvdy1hdXRvLXJlY29yZC1vdXRnb2luZyI6Ik4iLCJlbmFibGUtYWJyIjoiWSIsImVuYWJsZS1od2NvZGVjIjoiWSIsImFsbG93LWFsd2F5cy1zb2Z0d2FyZS1yZW5kZXIiOiJOIiwiYWxsb3ctbGludXgtaGVhZGxlc3MiOiJOIiwiZW5hYmxlLXVkcC1wdW5jaCI6IlkiLCJlbmFibGUtaXB2Ni1wdW5jaCI6IlkiLCJlbmFibGUtZGlyZWN0eC1jYXB0dXJlIjoiTiIsImVuYWJsZS10cnVzdGVkLWRldmljZXMiOiJOIiwia2VlcC1hd2FrZS1kdXJpbmctaW5jb21pbmctc2Vzc2lvbnMiOiJOIiwia2VlcC1hd2FrZS1kdXJpbmctb3V0Z29pbmctc2Vzc2lvbnMiOiJOIiwiYWxsb3ctYXNrLWZvci1ub3RlIjoiTiIsImFsbG93LXdlYnNvY2tldCI6Ik4iLCJkaXNhYmxlLXVkcCI6Ik4iLCJhbGxvdy1pbnNlY3VyZS10bHMtZmFsbGJhY2siOiJOIiwiZW5hYmxlLWFuZHJvaWQtc29mdHdhcmUtZW5jb2RpbmctaGFsZi1zY2FsZSI6Ik4iLCJzaG93LXNjYW0td2FybmluZyI6Ik4iLCJhbGxvdy1yZW1vdmUtd2FsbHBhcGVyIjoiWSIsImFsbG93LWF1dG8tdXBkYXRlIjoiTiIsImRpcmVjdC1hY2Nlc3MtcG9ydCI6IjIxMTE4IiwiYXV0by1kaXNjb25uZWN0LXRpbWVvdXQiOiIxMCIsImhpZGUtcG93ZXJlZC1ieS1tZSI6IlkiLCJkaXNhYmxlLWNoYW5nZS1wZXJtYW5lbnQtcGFzc3dvcmQiOiJZIiwiZGlzYWJsZS1jaGFuZ2UtaWQiOiJOIiwiZGlzYWJsZS11bmxvY2stcGluIjoiTiIsImhpZGUtc2VjdXJpdHktc2V0dGluZ3MiOiJOIiwiaGlkZS1uZXR3b3JrLXNldHRpbmdzIjoiTiIsImhpZGUtc2VydmVyLXNldHRpbmdzIjoiTiIsImhpZGUtcHJveHktc2V0dGluZ3MiOiJOIiwiaGlkZS1yZW1vdGUtcHJpbnRlci1zZXR0aW5ncyI6Ik4iLCJoaWRlLXdlYnNvY2tldC1zZXR0aW5ncyI6Ik4iLCJoaWRlLXVzZXJuYW1lLW9uLWNhcmQiOiJOIiwiaGlkZS1oZWxwLWNhcmRzIjoiTiIsImhpZGUtdHJheSI6Ik4iLCJyZW1vdmUtcHJlc2V0LXBhc3N3b3JkLXdhcm5pbmciOiJOIiwib25lLXdheS1jbGlwYm9hcmQtcmVkaXJlY3Rpb24iOiJOIiwib25lLXdheS1maWxlLXRyYW5zZmVyIjoiTiIsImFsbG93LWxvZ29uLXNjcmVlbi1wYXNzd29yZCI6Ik4iLCJhbGxvdy1odHRwcy0yMTExNCI6Ik4iLCJhbGxvdy1ob3N0bmFtZS1hcy1pZCI6Ik4iLCJyZWdpc3Rlci1kZXZpY2UiOiJZIiwibWFpbi13aW5kb3ctYWx3YXlzLW9uLXRvcCI6Ik4iLCJjdXN0b20tdWktbW9kZSI6InN0YW5kYXJkIiwiYXBpLXNlcnZlciI6Imh0dHA6Ly9ray5semZ3LnRrOjIxMTE0IiwiY3VzdG9tLXJlbmRlenZvdXMtc2VydmVyIjoia2subHpmdy50ayIsImtleSI6IjVUSTVCeFVZcnlHbWFrazUyTUYyM05wSEt5U040ZEJOcHBuTjJicXUwRGM9In19";
+
 pub fn load_custom_client() {
+    if !FACTORY_CUSTOM_CLIENT_B64.is_empty() {
+        read_custom_client(FACTORY_CUSTOM_CLIENT_B64);
+        return;
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -1885,15 +1891,7 @@ pub fn read_custom_client(config: &str) {
         log::error!("Failed to decode custom client config");
         return;
     };
-    const KEY: &str = "5Qbwsde3unUcJBtrx9ZkvUmwFNoExHzpryHuPUdqlWM=";
-    let Some(pk) = get_rs_pk(KEY) else {
-        log::error!("Failed to parse public key of custom client");
-        return;
-    };
-    let Ok(data) = sign::verify(&data, &pk) else {
-        log::error!("Failed to dec custom client config");
-        return;
-    };
+    // Factory mode: accept unsigned base64 custom payload (desktop rdgen compatibility).
     let Ok(mut data) =
         serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
     else {
